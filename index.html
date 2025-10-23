@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Websites That Sell | $299 Launch Special</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+    
+    /* Dark Theme (Default) */
+    :root {
+      --bg-color: #11224E;
+      --text-color: #EEEEEE;
+      --accent-color: #F87B1B;
+      --card-bg: #CBD99B;
+      --card-text: #11224E;
+      --footer-text: #CBD99B;
+      --hero-gradient: linear-gradient(135deg, #11224E, #F87B1B);
+    }
+
+    /* Light Theme */
+    [data-theme="light"] {
+      --bg-color: #EEEEEE;
+      --text-color: #11224E;
+      --accent-color: #F87B1B;
+      --card-bg: #CBD99B;
+      --card-text: #11224E;
+      --footer-text: #11224E;
+      --hero-gradient: linear-gradient(135deg, #EEEEEE, #F87B1B);
+    }
+
+    body { background: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: all 0.3s ease; }
+    .hero { background: var(--hero-gradient); padding: 3rem 1rem; text-align: center; }
+    .container { max-width: 1000px; margin: auto; padding: 0 1rem; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); margin-bottom: 1rem; }
+    .price { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 700; color: var(--accent-color); }
+    .features { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+      gap: 1.5rem; 
+      margin: 2rem 0; 
+    }
+    .card { 
+      background: var(--card-bg); 
+      color: var(--card-text); 
+      padding: 1.5rem; 
+      border-radius: 12px; 
+      border: 1px solid var(--accent-color); 
+    }
+    .btn { 
+      background: var(--accent-color); 
+      color: var(--card-text); 
+      padding: 0.8rem 1.5rem; 
+      border: none; 
+      border-radius: 50px; 
+      font-weight: 700; 
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem); 
+      cursor: pointer; 
+      display: inline-block; 
+      margin: 1.5rem 0; 
+      text-decoration: none; 
+      transition: background 0.3s ease; 
+    }
+    .btn:hover { background: #d66917; }
+    .urgent { 
+      background: var(--accent-color); 
+      color: var(--text-color); 
+      padding: 1rem; 
+      border-radius: 8px; 
+      text-align: center; 
+      margin: 1.5rem 0; 
+      font-weight: 700; 
+    }
+    footer { text-align: center; padding: 1.5rem; color: var(--footer-text); }
+    
+    /* Theme Toggle Button */
+    .theme-toggle {
+      position: fixed; 
+      top: 1rem; 
+      right: 1rem; 
+      background: var(--accent-color); 
+      border: none; 
+      border-radius: 50%; 
+      width: 40px; 
+      height: 40px; 
+      cursor: pointer; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+    }
+    .theme-toggle::before {
+      content: '🌙';
+      font-size: 1.2rem;
+    }
+    [data-theme="light"] .theme-toggle::before {
+      content: '☀️';
+    }
+
+    /* WhatsApp Popup Styles */
+    .whatsapp-button {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--accent-color);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+    .whatsapp-button:hover {
+      transform: scale(1.1);
+    }
+    .whatsapp-button img {
+      width: 32px;
+      height: 32px;
+    }
+    .whatsapp-popup {
+      position: fixed;
+      bottom: 5rem;
+      right: 1.5rem;
+      background: var(--card-bg);
+      color: var(--card-text);
+      border-radius: 12px;
+      padding: 1rem;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 1000;
+      transition: opacity 0.3s ease;
+    }
+    .whatsapp-popup.active {
+      display: block;
+      opacity: 1;
+    }
+    .whatsapp-popup h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .whatsapp-popup p {
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+    .whatsapp-popup input {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid var(--accent-color);
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+    }
+    .whatsapp-popup .btn {
+      width: 100%;
+      text-align: center;
+    }
+    .whatsapp-popup .close-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--card-text);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 0.5rem; }
+      .features { grid-template-columns: 1fr; }
+      .card { padding: 1rem; }
+      .btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+      footer { padding: 1rem; }
+      .whatsapp-popup { width: 90%; right: 5%; }
+      .whatsapp-button { width: 50px; height: 50px; }
+      .whatsapp-button img { width: 28px; height: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" aria-label="Toggle theme"></button>
+  
+  <div class="hero">
+    <div class="container">
+      <h1>I Build Websites That Get Clients in 7 Days</h1>
+      <div class="price">$299</div>
+      <p><s>$999</s> → Limited Launch Offer (3 spots left)</p>
+      <a href="https://wa.me/923246986211" class="btn">Book Your Spot (WhatsApp)</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="urgent">⚡ 3 SPOTS LEFT AT $299 — Next price $999</div>
+    
+    <div class="features">
+      <div class="card">
+        <h3>🚀 Lightning Fast</h3>
+        <p>Live in 5-7 days. Built with Next.js + Tailwind</p>
+      </div>
+      <div class="card">
+        <h3>📱 Mobile Perfect</h3>
+        <p>Google loves it. Customers convert 3x more</p>
+      </div>
+      <div class="card">
+        <h3>🤑 Sales Focused</h3>
+        <p>Booking forms, WhatsApp buttons, testimonials</p>
+      </div>
+    </div>
+
+    <center>
+      <h2>Recent Wins (Real Clients)</h2>
+      <p><strong>Local Bakery:</strong> +340% online orders in 2 weeks<br>
+         <strong>Plumber:</strong> 47 booked jobs from website (first month)</p>
+      <a href="https://wa.me/923246986211" class="btn">Claim Your $299 Site →</a>
+    </center>
+  </div>
+
+  <!-- WhatsApp Popup -->
+  <div class="whatsapp-button" aria-label="Open WhatsApp Chat">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+  </div>
+  <div class="whatsapp-popup">
+    <button class="close-btn" aria-label="Close WhatsApp Popup">×</button>
+    <h3>Chat with Habib Sehani</h3>
+    <p>Ready to build your website? Send me a message!</p>
+    <input type="text" placeholder="Type your message..." id="whatsapp-message">
+    <a href="#" class="btn whatsapp-send">Send via WhatsApp</a>
+  </div>
+
+  <footer>
+    <p>Built by Habib Sehani • WhatsApp: <a href="https://wa.me/923246986211">Click to Message</a> • <a href="https://habibsehani.com">habibsehani.com</a></p>
+  </footer>
+
+  <script>
+    // Theme Toggle Functionality
+    const toggleButton = document.querySelector('.theme-toggle');
+    const html = document.documentElement;
+
+    // Load saved theme from localStorage
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+
+    toggleButton.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    // WhatsApp Popup Functionality
+    const whatsappButton = document.querySelector('.whatsapp-button');
+    const whatsappPopup = document.querySelector('.whatsapp-popup');
+    const closeButton = document.querySelector('.whatsapp-popup .close-btn');
+    const sendButton = document.querySelector('.whatsapp-send');
+    const messageInput = document.querySelector('#whatsapp-message');
+
+    whatsappButton.addEventListener('click', () => {
+      whatsappPopup.classList.toggle('active');
+    });
+
+    closeButton.addEventListener('click', () => {
+      whatsappPopup.classList.remove('active');
+    });
+
+    sendButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      const message = encodeURIComponent(messageInput.value || 'Hi Habib, I want to discuss building a website!');
+      const whatsappUrl = `https://wa.me/923246986211?text=${message}`;
+      window.open(whatsappUrl, '_blank');
+      messageInput.value = ''; // Clear input
+      whatsappPopup.classList.remove('active'); // Close popup
+    });
+  </script>
+</body>
+</html>
